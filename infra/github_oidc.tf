@@ -1,11 +1,18 @@
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
+# GitHub Actions の OIDC ID プロバイダーはアカウントに1つしか作れず、claude-log なども使う。
+# resource-planner を消しても残るよう、管理を infra-global に移した (2026-12-01)。
+# ここでは state から外すだけで、実物は消さない。
+removed {
+  from = aws_iam_openid_connect_provider.github
 
-  thumbprint_list = [
-    "6938fd4d98bab03faadb97b34396831e3780aea1",
-    "1c58a3a8518e8759bf075b76b750d4f2df264fcd",
-  ]
+  lifecycle {
+    destroy = false
+  }
+}
+
+# data "aws_iam_openid_connect_provider" は iam:ListOpenIDConnectProviders を要する。
+# GitHub Actions のロール (PowerUserAccess) には IAM の読み取り権限がないので、ARN を組み立てる
+locals {
+  github_oidc_provider_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"
 }
 
 resource "aws_iam_role" "github_actions" {
@@ -17,7 +24,7 @@ resource "aws_iam_role" "github_actions" {
       {
         Effect = "Allow"
         Principal = {
-          Federated = aws_iam_openid_connect_provider.github.arn
+          Federated = local.github_oidc_provider_arn
         }
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
