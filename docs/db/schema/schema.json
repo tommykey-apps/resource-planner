@@ -4,7 +4,7 @@
     {
       "name": "resource-planner",
       "type": "BASIC TABLE",
-      "comment": "Single Table Design for resource planning.\npk varies by entity scope:\n  - TEAM#{teamId}    - App entities (Resource / Project / Assignment / Team / Membership)\n  - USER#{userId}    - Auth.js User / Account (managed by @auth/dynamodb-adapter)\n  - SESSION#{token}  - Auth.js Session (TTL: expires)\n  - VERIFICATION#{token} - Auth.js Magic Link verification token (TTL: expires)\nInitial deployment uses default team \"team_default\"; multi-team support is wired but unused.\nSee ../entities.md and ../access-patterns.md, ADR 0008 / 0009 for history.\n",
+      "comment": "Single Table Design for resource planning.\npk varies by entity scope:\n  - TEAM#{teamId}    - App entities (Resource / Project / Assignment / Team / Membership)\n  - USER#{userId}    - Auth.js User / Account (managed by @auth/dynamodb-adapter)\n  - SESSION#{token}  - Auth.js Session (TTL: expires)\n  - VERIFICATION#{token} - Auth.js Magic Link verification token (TTL: expires)\nInitial deployment uses default team \"team_default\"; multi-team support is wired but unused.\nItem attributes and access patterns are specified in .ael/data/data.k (AEL); ADR 0008 / 0009 for history.\n",
       "columns": [
         {
           "name": "pk",

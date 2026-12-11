@@ -33,6 +33,9 @@ infra/*.tfstate.*
 # tbls binary
 bin/tbls
 
+# .ael/ から生成する Pages の設計ページ (bin/ael-pages.mjs。 CI が公開のたびに作る)
+docs/design/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,17 +1,20 @@
 # resource-planner — 設計ドキュメント
 
 要員計画アプリ resource-planner の設計ドキュメント集。
-[ADR 0001](adr/0001-typescript-types-as-api-spec.md) で **OpenAPI 不採用 + 型駆動 docs 戦略** を採用しており、ドキュメントは「役割で分割」している。
+要件・境界・データモデル・不変条件・設計判断は、 リポジトリの [`.ael/`](https://github.com/tommykey-apps/resource-planner/tree/main/.ael) に
+[AEL](https://ael.sh/) の仕様として書いている (ADR 0017)。 仕様はコードとテストに束縛してあり、
+CI の `ael check --strict` がずれと境界違反を落とす。 下の「設計 (AEL)」のページは、 その仕様から公開のたびに生成する。
 
 ## ドキュメントの読み方
 
 | 何が知りたい | どこを見る |
 |---|---|
-| **構造** (どのコンポーネントがどう繋がっているか) | [`architecture.svg`](architecture.svg) — 構成図 |
-| **なぜ** その判断をしたか | [`adr/`](adr/) — Architecture Decision Records (Michael Nygard 形式) |
-| **どう動く** か (画面 → action → DB の流れ) | [`use-cases.md`](use-cases.md) — Mermaid sequence diagrams |
-| **データモデル** (PK / SK / 属性 / クエリパターン) | [`db/`](db/) — tbls 自動生成 + 手書き entities/access-patterns |
-| **API 仕様** (関数の入出力) | TypeScript 型 ([`packages/db/src/entities.ts`](https://github.com/tommykey-apps/resource-planner/blob/main/packages/db/src/entities.ts)、Zod schema) — リポジトリ内のコードを直接読む |
+| **構造** (どのコンポーネントがどう繋がっているか) | [設計 (AEL)](design/) — コンポーネント図と system map / [`architecture.svg`](architecture.svg) — AWS の構成図 |
+| **なぜ** その判断をしたか | [設計判断](design/decisions.md) — 旧 ADR 0001〜0016 と、 そのトレードオフ・仮定 |
+| **守るべき規則** (要件・制約・不変条件) | [要件と不変条件](design/rules.md) |
+| **どう動く** か | [振る舞い](design/behavior.md) — コンポーネントごとの操作 / [`use-cases.md`](use-cases.md) — 画面 → action → DB の流れ (Mermaid) |
+| **データモデル** (PK / SK / 属性) | [データ](design/data.md) — キーと項目の種類 / [`db/`](db/) — tbls が生成するテーブル定義 |
+| **API 仕様** (関数の入出力) | TypeScript 型 ([`packages/db/src/entities.ts`](https://github.com/tommykey-apps/resource-planner/blob/main/packages/db/src/entities.ts)、 Zod schema) — リポジトリ内のコードを直接読む |
 
 ## アーキテクチャ図
 
@@ -23,16 +26,17 @@
 
 ## クイックリンク
 
-- [Architecture Decision Records (ADR 一覧)](adr/)
+- [設計 (AEL)](design/)
+- [設計判断 (旧 ADR)](design/decisions.md)
 - [Use Cases (UC-01 〜 UC-06)](use-cases.md)
-- [DB Schema (entities, access patterns, tbls 自動生成)](db/)
+- [DB Schema (tbls 自動生成)](db/)
 - [GitHub Repository](https://github.com/tommykey-apps/resource-planner)
 
 ## アプリ本体
 
 - 本番: <https://planner.tommykeyapp.com/>
-- 認証: Auth.js + Email Magic Link、許可ドメイン制限 (具体ドメインは env で管理) — 詳細は [ADR 0008](adr/0008-auth-migration-clerk-to-authjs.md)
+- 認証: Auth.js + Email Magic Link、許可ドメイン制限 (具体ドメインは env で管理) — 詳細は [ADR 0008](design/decisions.md#decision-adr_0008_auth_migration_clerk_to_authjs)
 
 ## 開発フロー
 
-新機能を追加するときは [`.github/ISSUE_TEMPLATE/feature.yml`](https://github.com/tommykey-apps/resource-planner/blob/main/.github/ISSUE_TEMPLATE/feature.yml) を使って起票する。AC に「ADR 追加 / use-case Mermaid / TypeScript 型定義」の項目があり、本ドキュメント体系を維持する仕組みになっている。
+新機能を追加するときは [`.github/ISSUE_TEMPLATE/feature.yml`](https://github.com/tommykey-apps/resource-planner/blob/main/.github/ISSUE_TEMPLATE/feature.yml) を使って起票する。AC に「`.ael/` の更新 / use-case Mermaid / TypeScript 型定義」の項目があり、本ドキュメント体系を維持する仕組みになっている。

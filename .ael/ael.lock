@@ -1,0 +1,970 @@
+{
+  "entities": {
+    "invariant.assignment_optimistic_lock": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::repository.server.test::updateassignment_adr_0012_optimistic_lock::maps_conditionalcheckfailedexception_to_assignmentversionconflicterror": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "eaac7380a3833c6414ba509769efedad9c00398024ae097c7582caa7dddc04e5"
+        },
+        "apps::web::src::lib::features::assignment::repository.server.test::updateassignment_adr_0012_optimistic_lock::single_putcommand_to_stable_sk_with_version_condition_increments_version": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "3666dadb6492dfe7645d1aff8b58f70ec7d9a10d2ef5786e61ed7c5245de0a70"
+        },
+        "apps::web::src::lib::features::assignment::repository.server.test::updateassignment_adr_0012_optimistic_lock::startdate_change_keeps_the_same_sk_no_rename_no_transactwrite": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "7ece32544931e5587e10fec2dab5c370a79fae73e9c344fbec5d8c915a5beea8"
+        },
+        "apps::web::src::lib::features::team::integration.test::optimistic_lock_stale_expectedversion_is_rejected_with_assignmentversionconflicterror_adr_0012": {
+          "file": "apps/web/src/lib/features/team/integration.test.ts",
+          "body_hash": "5ff5d22b09eb0f9823e5259bfc7d356b517abb40e67d1f0c8c075775c4855756"
+        },
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::returns_409_latest_on_version_conflict_adr_0012": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "b884a4083f130f578b00c80d9ad8161869d3122ea2ad44bb86fa7ce87c4045df"
+        }
+      }
+    },
+    "invariant.cascade_delete_related_assignments": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::project::repository.server.test::deleteproject_cascade::queries_by_projectid_then_transact_deletes_project_assignments_atomically": {
+          "file": "apps/web/src/lib/features/project/repository.server.test.ts",
+          "body_hash": "c9ff99574b5eb5be30e784e4388a2cd3a1ec35a7022a2421c3bf50d6e2c47cdc"
+        },
+        "apps::web::src::lib::features::project::repository.server.test::deleteproject_cascade::throws_when_cascade_exceeds_100_items": {
+          "file": "apps/web/src/lib/features/project/repository.server.test.ts",
+          "body_hash": "10b18335c7a5e357d29c59745145c525bdd930402738e4d53bbb69eae7dfe343"
+        },
+        "apps::web::src::lib::features::resource::repository.server.test::deleteresource_cascade::queries_related_assignments_then_transact_deletes_resource_assignments_atomically": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "e0a84a6bd01697a3d860068d849627bdd67cf359442dbc59b70be968914324f9"
+        },
+        "apps::web::src::lib::features::resource::repository.server.test::deleteresource_cascade::throws_when_cascade_exceeds_100_items": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "8b92925d1c3ef4cdfaf1e0d8b6a700071744d306e951ea227124c4717ceddaee"
+        },
+        "apps::web::src::lib::features::team::integration.test::cascade_delete_removes_resource_related_assignments_atomically": {
+          "file": "apps/web/src/lib/features/team/integration.test.ts",
+          "body_hash": "f10ee8e02561518e3da500b3589fa181edf95f9b340cdf1ca80816afbe48eb46"
+        }
+      }
+    },
+    "invariant.department_delete_reparents": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::repository.server.test::deletedepartment_adr_0013_241_reparent::adr_0016_remove_departmentid": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "08196b41c1b679e046a2cef803c3c07bfad88a7fffc072a9a302c1c129016b56"
+        },
+        "apps::web::src::lib::features::department::repository.server.test::deletedepartment_adr_0013_241_reparent::no_op_transactwrite_idempotent": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "f134201f40e82506b66e7417dd157965c8295e95e1808ce84b5e66ee6c39ca45"
+        },
+        "apps::web::src::lib::features::department::repository.server.test::deletedepartment_adr_0013_241_reparent::remove_parentid_resource_remove_departmentid": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "43f9a219b28a2d1abd5ab98aef1005ffbe9bf1d6dc84e6f2815b755cca4f9e7f"
+        },
+        "apps::web::src::lib::features::department::repository.server.test::deletedepartment_adr_0013_241_reparent::transactwriteitems_100_throw": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "43183f67bab508d05255ccd6970d0ac7d4c3958f2ec16f32a9922a445cd2d5ed"
+        }
+      }
+    },
+    "invariant.department_sibling_names_unique": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::repository.server.test::movedepartment_adr_0013_240::nameconflict": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "dd6624c2e6a11d212302bd1c18bcee1ad19e9c7ddf244f1d28cd0cfdf7a225b1"
+        },
+        "apps::web::src::lib::features::department::tree.test::siblingnameconflict::false_when_the_conflicting_node_is_excluded_self_rename_move": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "cda07d0e3dc1ded08479ee1fe03b367b1a006904505e3ba781af1af6243273bf"
+        },
+        "apps::web::src::lib::features::department::tree.test::siblingnameconflict::scopes_by_parent": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "1870bc2837f3066c56f4b75f05b322afb1dda07e5202a0b26125023888405ed5"
+        },
+        "apps::web::src::lib::features::department::tree.test::siblingnameconflict::true_when_a_sibling_under_the_same_parent_already_has_the_name": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "21415d37bc697bb8a9e0641c8a23451cf8d6dddae5a974e5f53bce963a75d3ce"
+        }
+      }
+    },
+    "invariant.department_tree_acyclic": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::actions.server.test::movedepartment_action_240::departmenttreeerror_cycle_fail_400_errors_parentid": {
+          "file": "apps/web/src/lib/features/department/actions.server.test.ts",
+          "body_hash": "f058b5b1ae226b224e415c8fb1bae3ac2334c08fa135761a8f77b9078822e699"
+        },
+        "apps::web::src::lib::features::department::tree.test::wouldcreatecycle::rejects_moving_a_node_under_its_own_descendant": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "406659b7542ca7f5422904ba6d310d9158873ac557ee29a4ef602cd706aff6d1"
+        },
+        "apps::web::src::lib::features::department::tree.test::wouldcreatecycle::rejects_moving_a_node_under_itself": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "536605b9d78fb18d73705469093ddd8c059717fe262fb5fba3c6db94d1044a22"
+        }
+      }
+    },
+    "invariant.half_open_assignment_interval": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::schema.test::assignmentapiupdateschema::rejects_startdate_enddateexclusive_would_be_empty_interval": {
+          "file": "apps/web/src/lib/features/assignment/schema.test.ts",
+          "body_hash": "e9eeb62e15bf6a25c79e9ccb532d1e3fb3c4b8710fe37855f67ed0950fd3f428"
+        },
+        "apps::web::src::lib::features::assignment::schema.test::assignmentcreateschema::transforms_across_month_boundary_correctly": {
+          "file": "apps/web/src/lib/features/assignment/schema.test.ts",
+          "body_hash": "36e0f1d180ab26358ac80905d531570413af3953c00d2fad1438bf0b04aeb940"
+        },
+        "apps::web::src::lib::features::assignment::schema.test::assignmentcreateschema::transforms_inclusive_enddate_to_exclusive_enddateexclusive_1_day": {
+          "file": "apps/web/src/lib/features/assignment/schema.test.ts",
+          "body_hash": "be0a1513b23b07fc2634b35f2d8357f4ec4ff7310378483fd94ca581afe57426"
+        },
+        "apps::web::src::lib::features::assignment::timeline::adapter.test::fromtimelineassignment::survives_a_roundtrip_db_timeline_db_without_drift": {
+          "file": "apps/web/src/lib/features/assignment/timeline/adapter.test.ts",
+          "body_hash": "c4f9a84c5041e3342265f5f7afb1a66c4e7bac6bd26645718e23b6b20282fe90"
+        }
+      }
+    },
+    "invariant.no_production_db_from_local": {
+      "verifier_symbols": {
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::allows_a_dotless_docker_network_hostname_such_as_a_ci_service_container_name": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "0aeb7708596b5edd978c84565014bc3fd0d4727416b8ef4e5a3335946d070d9b"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::rejects_dotted_hostnames_even_when_the_first_label_looks_like_a_service_name": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "ed19fa12cdcf0a161a358a7a06294f5660dc8c8c19b568a32145d72fe2336769"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::rejects_http_localhost_evil_com_prefix_bypass_attempts": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "23269ce91166b62b708c773602255078d9340209c552403f47afc0f3a518e215"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::rejects_non_http_s_schemes_143_file_data_bypass": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "47d54b003912429665ac8909791de83f17ac05d6246a7d98673d7e84cfff0bb9"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::throws_when_endpoint_is_unset_and_not_in_lambda": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "932c78c4e58a3fe00d845290f99bf424a22da5fb4029f389a53bc67c5fb62e34"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::assertsafedbenv::throws_when_endpoint_points_to_a_non_localhost_host_and_not_in_lambda": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "9749f0b6cff500d010789ade8d414a5b62f2fe10656e901b34a4540dd504b774"
+        }
+      }
+    },
+    "invariant.optional_attribute_absent_when_unset": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::project::repository.server.test::updateproject::mixes_set_and_remove_per_attribute_description_set_tags_links_remove": {
+          "file": "apps/web/src/lib/features/project/repository.server.test.ts",
+          "body_hash": "860aab700c7ef8e871ebc1a124fa5ba83104455d26cc4277d1e4e74b4ad52fef"
+        },
+        "apps::web::src::lib::features::project::repository.server.test::updateproject::sets_name_color_and_removes_description_tags_links_when_all_detail_empty": {
+          "file": "apps/web/src/lib/features/project/repository.server.test.ts",
+          "body_hash": "9022c2135d9033bf7369a93135821416b3b1875d44a117e83208854d6946222d"
+        },
+        "apps::web::src::lib::features::team::integration.test::project_optional_fields_round_trip_create_full_query_update_remove_query_refs_196": {
+          "file": "apps/web/src/lib/features/team/integration.test.ts",
+          "body_hash": "422b40238de34074283bb6bdba9780523f4631885c1e5677e497a737c1918eca"
+        },
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::returns_partial_optional_fields_when_only_some_are_present": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "0088d5783c764cba74fe9e5f5a3eeff112c4cf108a30dd361b646517a46fba16"
+        },
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::skips_empty_list_attributes_from_result_defense_write_side_uses_remove": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "6d50a2d8bf5479d94f05bb32397ddef974cf5be8bef95063a1003ad1da15facf"
+        }
+      }
+    },
+    "invariant.project_markdown_sanitized": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::project::markdown.test::rendermarkdown_gfm_features::strips_task_list_input_forbid_tags": {
+          "file": "apps/web/src/lib/features/project/markdown.test.ts",
+          "body_hash": "4536cd27ea5e440747ebf91f9f1dfbcdcc720bc9f9d0a429405ae40c13cab317"
+        },
+        "apps::web::src::lib::features::project::markdown.test::rendermarkdown_xss_protection_bp_b2_owasp::strips_event_handler_attribute_on_allowed_tag": {
+          "file": "apps/web/src/lib/features/project/markdown.test.ts",
+          "body_hash": "35f05e3a461e90dbbb793e4daeb5443c1a2518d711530b96e57f2bccbacaf3a1"
+        },
+        "apps::web::src::lib::features::project::markdown.test::rendermarkdown_xss_protection_bp_b2_owasp::strips_style_attribute_on_allowed_tag": {
+          "file": "apps/web/src/lib/features/project/markdown.test.ts",
+          "body_hash": "84b030260c31576c2de9f30c00f9b15ec603c9b61639a9c0235133cfd7eccb7c"
+        },
+        "apps::web::src::routes::layout.server.test::layout_server_ts_load_pr_n4_refs_187::attaches_descriptionhtml_sanitized_markdown_html_to_each_project_when_authenticated": {
+          "file": "apps/web/src/routes/layout.server.test.ts",
+          "body_hash": "b97b0c33d98ac86aea5c6c5cc0e58fef96778f4a62bfc0dbcd65dae92302b6c9"
+        }
+      }
+    },
+    "invariant.resource_email_unique_in_team": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::resource::repository.server.test::createresource::throws_resourceemailconflicterror_and_writes_nothing_when_another_member_uses_the_email": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "6e2bbfdcf2fbe0ee6463d17a6c68a34ef28b3eb64c4797d68e8bd1baa25eae58"
+        },
+        "apps::web::src::lib::features::resource::repository.server.test::updateresource_239_departmentid_set_remove::keeps_the_member_own_email_the_match_is_the_member_itself": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "6d4f2af4a6926e8b1da09fa884f1471fda03737d77b1f224d38e8ab7d204c3b8"
+        },
+        "apps::web::src::lib::features::resource::schema.test::resourcecreateschema::normalizes_email_like_auth_js_does_trim_lowercase_so_login_can_match_it": {
+          "file": "apps/web/src/lib/features/resource/schema.test.ts",
+          "body_hash": "dc691320321d6ce965980a5658aa9999e61b727a2666fc66dfce3341e97f1414"
+        }
+      }
+    },
+    "invariant.sign_in_gate_fail_closed": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::auth.server.test::isdomainallowed::is_case_insensitive_on_both_sides": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "70cf65e08b86c10258d8e9473c6744e8dc12ba0e6d8747e50e12cec2add3c630"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::isdomainallowed::rejects_subdomain_emails_when_allowed_is_bare_domain_endswith_uses_prefix": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "1a566f6fb9af2917cf63fdc16867aa42f7bcdeddaee1a16cfa20011abe3ccce2"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::isdomainallowed::rejects_subdomain_prefix_when_allowed_is_the_bare_domain": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "cdb4bb062f73e9f526f62bad5bceccf3beffb772d02634582c9e6b9524e1e562"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::isdomainallowed::returns_false_fail_closed_when_allowed_is_undefined": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "47cdb6772dc53999957b7bb0955d8b330ce044e06c61b71603829538f5e3484a"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::shouldallowsignin_134::allowed_undefined_false_fail_closed": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "5821baa94082ca1af290408f16c78e5135fa0a796913230790ec172e0611ee7a"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::shouldallowsignin_134::domain_false_suppression_reject": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "9e499c487398cb318b9d08a758839c7246cf0308524b808b7f47526f216d4834"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::shouldallowsignin_134::domain_suppression_hit_false": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "7262bc0140331222043a6e1beac73793b8298d236c15f0f2ce935f130becf0e5"
+        }
+      }
+    },
+    "invariant.suppression_item_shape_shared": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::suppression.server.test::putsuppression_134::sends_putcommand_with_pk_suppress_email_lower_sk_meta_attributes": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.test.ts",
+          "body_hash": "f14be2cbeb1ff68ea72f5fd95ba6c5f750322735e82c8a770c3f4659b2356fa6"
+        },
+        "packages::db::src::suppression-item.test::buildsuppressionitem_181::builds_bounce_item_with_pk_lowercased_full_fields": {
+          "file": "packages/db/src/suppression-item.test.ts",
+          "body_hash": "ea47a6d8a08a9ec597188e5ddd54440317bc5f72511c6849299e5fa31b4c3290"
+        },
+        "packages::db::src::suppression-item.test::buildsuppressionitem_181::preserves_original_case_email_in_attribute_while_lowering_pk": {
+          "file": "packages/db/src/suppression-item.test.ts",
+          "body_hash": "9773e358a9dd860cd236e2206c3a881c2e3b8a4925500c09f2ebeab761ca18e8"
+        }
+      }
+    },
+    "invariant.tenant_partition_from_session": {
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::session.server.test::requiresession_auth_js::throws_401_with_code_authrequired_when_session_has_no_user": {
+          "file": "apps/web/src/lib/features/auth/session.server.test.ts",
+          "body_hash": "5baaab9e1767b60561096aa5339e1afe46c6a16c169860ebbc4b03d5fbf9b6ce"
+        },
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::propagates_requiresession_failure_e_g_unauth_without_repository_call": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "f6583789783f872e233e3ac5e7a1b5ba9a2b07cd297e65ce62cb289c44ac9288"
+        },
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::uses_session_teamid_server_resolved_body_teamid_cross_tenant": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "698ea2207322250b329b876c8f61aa5a9f037146ada1a4d389e061fbba2559e7"
+        }
+      }
+    },
+    "interface.single_table_keys": {
+      "signatures": {
+        "packages::db::src::keys::SK_PREFIX": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "7d75dab7276dbb54a618f0eeb314e28ebfecebcd7c2f81c0a95d75a64b61d524"
+        },
+        "packages::db::src::keys::assignmentSk": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "3b2562608f26363c635df25c972119633cacfdc1a606bcd6857c7a33cec35ef7"
+        },
+        "packages::db::src::keys::departmentSk": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "ebd72d6ad501e00da86c56e8767935d83e37555742ee5188930858441c5e62ee"
+        },
+        "packages::db::src::keys::pk": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "4e01c8cc3a802341549c934ae9ccfe12d1b43908b6e93c375559b0f597fce26a"
+        },
+        "packages::db::src::keys::suppressionPk": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "68c59bd4fd93d3ecd2a31dcbbdd0d85f035db3870dee411c7767edb6bb92e556"
+        },
+        "packages::db::src::keys::userTeamsGsi1pk": {
+          "file": "packages/db/src/keys.ts",
+          "signature_hash": "9d3c52b78f0ba11218b951b6f7ad7b74c3a18f2310291928d4a2579762f74b9e"
+        }
+      },
+      "verifier_symbols": {
+        "packages::db::src::keys.test::repository_keys_81_single_table_design::gsi1_user_team::gsi1_begins_with_gsi1sk_team_user_team": {
+          "file": "packages/db/src/keys.test.ts",
+          "body_hash": "f846eeb7f5db2da2e87c2bcd97bb26f835d2e01f74dbb263cefa36fe501dbe88"
+        },
+        "packages::db::src::keys.test::repository_keys_81_single_table_design::sk_prefix::ael_data_data_k_interface_single_table_keys_prefix": {
+          "file": "packages/db/src/keys.test.ts",
+          "body_hash": "a9857c7f9dd9ee305d5c2648d8195da0bba90f73ce82daf7f6b10feed2934e4d"
+        },
+        "packages::db::src::keys.test::repository_keys_81_single_table_design::team_scope_pk_sk::assignmentsk_id_asn_id_adr_0012_startdate": {
+          "file": "packages/db/src/keys.test.ts",
+          "body_hash": "97cc3971d2a6459fe7a41f56b7b8945688c77024d9246718ac482e724a608d53"
+        },
+        "packages::db::src::keys.test::repository_keys_81_single_table_design::team_scope_pk_sk::departmentsk_id_dept_id_adr_0013": {
+          "file": "packages/db/src/keys.test.ts",
+          "body_hash": "c3e805f6eaaea569fa6f043adb8bacfa2df79f5742bfb63d757eb883407d8a87"
+        },
+        "packages::db::src::keys.test::repository_keys_81_single_table_design::team_scope_pk_sk::pk_teamid_team_teamid": {
+          "file": "packages/db/src/keys.test.ts",
+          "body_hash": "cf86b8a6ad1df49aa6ee3e0686a8ad636c918159897316413f7e3f7e81d7db5f"
+        }
+      }
+    },
+    "operation.assignment::create": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::repository.server::createAssignment": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "fcc52b46772be55e0b838ba20d74871d648af6dfb2cada0571618fb68327d77e"
+        },
+        "apps::web::src::lib::features::assignment::schema::assignmentCreateSchema": {
+          "file": "apps/web/src/lib/features/assignment/schema.ts",
+          "signature_hash": "d76153004969500df0d64df0406ecbcffea88ec0fc4af8e851913ed144c33979"
+        },
+        "apps::web::src::lib::features::assignment::schema::toExclusivePayload": {
+          "file": "apps/web/src/lib/features/assignment/schema.ts",
+          "signature_hash": "6615d5c844f0839b790bef0660299aa5e2fa9bee26e9eb153d5917cdb9590d14"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::repository.server.test::createassignment_adr_0012::uses_stable_sk_asn_id_version_1_half_open_interval": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "d3ebc3deb97aff8715921c61530784f27ca68d8627360bf63f4bf96a2851b115"
+        }
+      }
+    },
+    "operation.assignment::delete": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::repository.server::deleteAssignment": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "33288eaa8c50a33144d14bdd1b5cf6896b334c88cc5a6f0d334deed121debfc2"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::repository.server.test::deleteassignment_adr_0012::sends_deletecommand_with_stable_sk_asn_id": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "5b28ea2ccc93a06ce5f09b0e5c91af6e3c8a43e2ca75fd69559764fbd37b7d2f"
+        }
+      }
+    },
+    "operation.assignment::get": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::repository.server::getAssignment": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "6b416223a47f9c499dcdf55ebd19dd2d65035a31779b86e620115a8e5d23e687"
+        }
+      }
+    },
+    "operation.assignment::patch_from_timeline": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::api-client::patchAssignment": {
+          "file": "apps/web/src/lib/features/assignment/api-client.ts",
+          "signature_hash": "d99391ec78dd3ba368ce16b49962a414810d407d29d4c90974ebfe6dbb08df16"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::api-client.test::patchassignment_180_adr_0012::returns_ok_false_conflict_true_latest_on_409_version_conflict_adr_0012": {
+          "file": "apps/web/src/lib/features/assignment/api-client.test.ts",
+          "body_hash": "272eeae202b2c9c530434adde47a6eea03be4dd986794c1143927389b8dac443"
+        },
+        "apps::web::src::lib::features::assignment::api-client.test::patchassignment_cancel_latest_231::aborts_the_previous_in_flight_request_for_the_same_id_old_call_resolves_to_superseded": {
+          "file": "apps/web/src/lib/features/assignment/api-client.test.ts",
+          "body_hash": "1083c11f634695f528e2951f5bb91c71bf2bf3660bad2e4ddf74de4c1974c7de"
+        }
+      }
+    },
+    "operation.assignment::query_related": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::repository.server::queryRelatedAssignmentSk": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "adc5c716f930076868f7192a20de6adb8f2f8eb0164c62d0d0553781d90e4305"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::assignment::repository.server.test::queryrelatedassignmentsk_172::pagination_lastevaluatedkey_page": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.test.ts",
+          "body_hash": "0ce08315e7f4cfc4796198268f4b03ee5beab67073e7758ac64d534ada05af2f"
+        }
+      }
+    },
+    "operation.assignment::update": {
+      "signatures": {
+        "apps::web::src::lib::features::assignment::repository.server::AssignmentVersionConflictError": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "c643b6adc112f2824857fad373196e60081cccec1fe399fd330ef0055c7d5eec"
+        },
+        "apps::web::src::lib::features::assignment::repository.server::updateAssignment": {
+          "file": "apps/web/src/lib/features/assignment/repository.server.ts",
+          "signature_hash": "90dc24ca8dad21d19dbc6c82230d7e566cbb5f9172335b07d90a398cfc2a59c4"
+        }
+      }
+    },
+    "operation.auth::form_action": {
+      "signatures": {
+        "apps::web::src::lib::features::auth::form-action.server::makeFormAction": {
+          "file": "apps/web/src/lib/features/auth/form-action.server.ts",
+          "signature_hash": "786f579d58723519390c3987c6af3f73af7657bf6647d400c9e642db5b8cbad9"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::form-action.server.test::makeformaction_171::requiresession_failure_propagates_throws_no_run_no_fail": {
+          "file": "apps/web/src/lib/features/auth/form-action.server.test.ts",
+          "body_hash": "15e4a23c05a43422034d8f2f9218582a4a8ba89ed46f98b6dd2f8a4290126e04"
+        },
+        "apps::web::src::lib::features::auth::form-action.server.test::makeformaction_171::schema_fail_returns_fail_400_with_formatted_servererrors_action_field": {
+          "file": "apps/web/src/lib/features/auth/form-action.server.test.ts",
+          "body_hash": "2e516b6ebf9c8fd8d0e42755e364958c5b5718f87e2befb8adffa6d1e699e1b3"
+        }
+      }
+    },
+    "operation.auth::require_session": {
+      "signatures": {
+        "apps::web::src::lib::features::auth::session.server::AppSession": {
+          "file": "apps/web/src/lib/features/auth/session.server.ts",
+          "signature_hash": "95128b8c1cc3d1c994dcd85cf745a7e8afc6cd67bfba136b335c9a2fede9e246"
+        },
+        "apps::web::src::lib::features::auth::session.server::requireSession": {
+          "file": "apps/web/src/lib/features/auth/session.server.ts",
+          "signature_hash": "068d08e5fd4adb07533724cd8d5a48ebfcd4df617b186c7bcfa29557b6cbd89d"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::session.server.test::requiresession_auth_js::returns_appsession_when_auth_js_session_has_user_id_user_email": {
+          "file": "apps/web/src/lib/features/auth/session.server.test.ts",
+          "body_hash": "5d80e3c38e2faa38ed71b2abeded4dbb53db50a919f125396f911418889f7330"
+        },
+        "apps::web::src::lib::features::auth::session.server.test::requiresession_auth_js::throws_401_with_code_authrequired_when_session_is_null_signed_out": {
+          "file": "apps/web/src/lib/features/auth/session.server.test.ts",
+          "body_hash": "04484fb4c0c0aeb9a5e555e8456e6e4a5c2d585784e359545378cafa730e7b53"
+        },
+        "apps::web::src::lib::features::auth::session.server.test::requiresession_auth_js::throws_401_with_code_authrequired_when_user_email_is_missing": {
+          "file": "apps/web/src/lib/features/auth/session.server.test.ts",
+          "body_hash": "25f64c8dbbd5c3105515835952109eb554d72f6904dd836bb8493737d0af94e9"
+        },
+        "apps::web::src::lib::features::auth::session.server.test::requiresession_auth_js::throws_401_with_code_authrequired_when_user_id_is_missing": {
+          "file": "apps/web/src/lib/features/auth/session.server.test.ts",
+          "body_hash": "3978bb0e2d723bdb52db9ebfc3b87534935888d05d88434ef2f4d8ff30b662d0"
+        }
+      }
+    },
+    "operation.auth::send_magic_link": {
+      "signatures": {
+        "apps::web::src::lib::features::auth::auth.server::sendMagicLinkDev": {
+          "file": "apps/web/src/lib/features/auth/auth.server.ts",
+          "signature_hash": "e463a9cb9b8f91911e954853095d10b7f123cc5d5800afba7a5eb96aecd57b5f"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::auth.server.test::sendmagiclinkdev_113::appends_email_t_url_n_to_auth_test_magic_link_file_when_set": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "3aeb1523c3f3b17654e6061fb20912895e1c9bd6ffeae58f039849e77fac6819"
+        },
+        "apps::web::src::lib::features::auth::auth.server.test::sendmagiclinkdev_113::does_not_touch_the_filesystem_when_auth_test_magic_link_file_is_unset": {
+          "file": "apps/web/src/lib/features/auth/auth.server.test.ts",
+          "body_hash": "a815a837c3aa370ffcb27f7ecbccaef5ae6e0e1aeaff07b822ffe98e03a092c9"
+        }
+      }
+    },
+    "operation.auth::sign_in_gate": {
+      "signatures": {
+        "apps::web::src::lib::features::auth::auth.server::isDomainAllowed": {
+          "file": "apps/web/src/lib/features/auth/auth.server.ts",
+          "signature_hash": "f685d46d6e808cdaf4b22295aed498fdada3d6ab0cb19422f3f3b389635c923d"
+        },
+        "apps::web::src::lib::features::auth::auth.server::shouldAllowSignIn": {
+          "file": "apps/web/src/lib/features/auth/auth.server.ts",
+          "signature_hash": "c41d6dd535adc6e8f91622179083fe5cd951a706d48d4ba08eafff755eba8b08"
+        }
+      }
+    },
+    "operation.auth::suppression_lookup": {
+      "signatures": {
+        "apps::web::src::lib::features::auth::suppression.server::getSuppression": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.ts",
+          "signature_hash": "9b81e5b3e6eb5377626415e1a99cf929da10a89470e916e6a071841036ef708a"
+        },
+        "apps::web::src::lib::features::auth::suppression.server::isSuppressed": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.ts",
+          "signature_hash": "70aa260094b4e2beb48ddddbf51fc2784da6d131f4a04d7e7e5558188f56d7bf"
+        },
+        "apps::web::src::lib::features::auth::suppression.server::putSuppression": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.ts",
+          "signature_hash": "ee90bb8f0f9ac461323fb03ba18558278f0657d8d6b6bcdb480fc963556816c5"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::auth::suppression.server.test::getsuppression_134::getcommand_key_lower_case_email_mixed_case_hit": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.test.ts",
+          "body_hash": "b9cf127e85f1fe6919f027bf9fd8f74840d41cdf5699982be6e394347de26282"
+        },
+        "apps::web::src::lib::features::auth::suppression.server.test::issuppressed_134::true_when_record_found": {
+          "file": "apps/web/src/lib/features/auth/suppression.server.test.ts",
+          "body_hash": "0cadc4c1b514bc49d9ef30ee638dbd7094a550f828c4d7fbb2d9445ddbf20c7b"
+        }
+      }
+    },
+    "operation.db_migrations::migrate_assignment_keys": {
+      "verifier_symbols": {
+        "packages::db::migrations::migrate-assignment-keys.test::planassignmentkeymigration_adr_0012::forward_idempotent_item": {
+          "file": "packages/db/migrations/migrate-assignment-keys.test.ts",
+          "body_hash": "ac45e17c494dc5135754b6b089cee5f42280ac120b923ec6c8ab9a263e97c7aa"
+        },
+        "packages::db::migrations::migrate-assignment-keys.test::planassignmentkeymigration_adr_0012::round_trip_forward_rollback_sk": {
+          "file": "packages/db/migrations/migrate-assignment-keys.test.ts",
+          "body_hash": "8984c2035c596bb1e4349f774b32c26fdc689b0f02cb7db38ee407c7463590be"
+        }
+      }
+    },
+    "operation.db_migrations::migrate_project_departments": {
+      "verifier_files": {
+        "packages/db/migrations/migrate-project-departments.test.ts": {
+          "content_hash": "af2138062458a1849d291af107c64d966035d3efa2d4ce5fa7075bc69c4b8e72"
+        }
+      }
+    },
+    "operation.department::create": {
+      "signatures": {
+        "apps::web::src::lib::features::department::repository.server::DepartmentTreeError": {
+          "file": "apps/web/src/lib/features/department/repository.server.ts",
+          "signature_hash": "a88ac718163b3653a3bb3a88799c6f9cc7762717d45e6795eaedfbbb495eb229"
+        },
+        "apps::web::src::lib::features::department::repository.server::createDepartment": {
+          "file": "apps/web/src/lib/features/department/repository.server.ts",
+          "signature_hash": "9d3ed9aed4b62272cd40d69add52d8f6e60c75533ae569f5b54230cb34c5986f"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::repository.server.test::createdepartment_adr_0013_240_validation::departmenttreeerror_nameconflict_put": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "8561eb27a9ae1ce233216cc9a89955a1861953905f912bdbf8bd91ac46bd14ca"
+        },
+        "apps::web::src::lib::features::department::repository.server.test::createdepartment_adr_0013_240_validation::departmenttreeerror_parentnotfound_put": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "eba8b92c640b0009e3b503e302a04c689a26a4a011fcaab3bb6aa62509ba117d"
+        }
+      }
+    },
+    "operation.department::delete_reparent": {
+      "signatures": {
+        "apps::web::src::lib::features::department::repository.server::deleteDepartment": {
+          "file": "apps/web/src/lib/features/department/repository.server.ts",
+          "signature_hash": "e217a252ae4f53d440043d641ce61be4db96dc884ef7edcaf9ed30c206f8125c"
+        }
+      }
+    },
+    "operation.department::filter_ids": {
+      "signatures": {
+        "apps::web::src::lib::features::department::default-filter::defaultDepartmentFilter": {
+          "file": "apps/web/src/lib/features/department/default-filter.ts",
+          "signature_hash": "4859bfb31c88a25e62ea9615d97180306d1235c0d6eccf66a1a20b2ef517d291"
+        },
+        "apps::web::src::lib::features::department::tree::descendantIds": {
+          "file": "apps/web/src/lib/features/department/tree.ts",
+          "signature_hash": "6fbc75b310878ea271994e3571fcfd63e22616d57d2d50bbc9bfff6db6d2c0ec"
+        },
+        "apps::web::src::lib::features::department::tree::idsForDepartmentFilter": {
+          "file": "apps/web/src/lib/features/department/tree.ts",
+          "signature_hash": "9473b81c98ade7b17da8c96ca3d3e0c507b03ce4b46401249059284b24a0600c"
+        }
+      },
+      "verifier_files": {
+        "apps/web/src/lib/features/department/default-filter.test.ts": {
+          "content_hash": "d28526a3e09bf4456acb307545a48a26837e2e36985a1c83b28bb0d204144768"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::tree.test::descendantids::returns_all_descendants_not_including_self": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "69a200d1419cafe6042172ef61e3e7ce11fc4120c6dc6664612abc85d6da8576"
+        },
+        "apps::web::src::lib::features::department::tree.test::idsfordepartmentfilter_242::departmentid_resource": {
+          "file": "apps/web/src/lib/features/department/tree.test.ts",
+          "body_hash": "fe2f508c7d3b55facba716a327d522201f5eb7adf0b835e76ea37573aea782f0"
+        }
+      }
+    },
+    "operation.department::move": {
+      "signatures": {
+        "apps::web::src::lib::features::department::repository.server::moveDepartment": {
+          "file": "apps/web/src/lib/features/department/repository.server.ts",
+          "signature_hash": "c55de485c5dae3a89ec3b1ca4ed4cbe9528969e0435086e17d1eb377ff55b82c"
+        },
+        "apps::web::src::lib::features::department::tree::wouldCreateCycle": {
+          "file": "apps/web/src/lib/features/department/tree.ts",
+          "signature_hash": "c895f58d4b736c758c2b77c9ad181c923fad3becd7dc139258077bbca1fd5531"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::repository.server.test::movedepartment_adr_0013_240::newparentid_null_remove_parentid": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "9e6ba97e1db53cf5763d30875943911b94432a77ab079c28ad9e13107462ea31"
+        },
+        "apps::web::src::lib::features::department::repository.server.test::movedepartment_adr_0013_240::set_parentid_attribute_exists": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "3ea1017c20bbe980852ea3ec38d3dcdf20c556a44408def668cb8d0a9ee33f6a"
+        }
+      }
+    },
+    "operation.department::rename": {
+      "signatures": {
+        "apps::web::src::lib::features::department::repository.server::renameDepartment": {
+          "file": "apps/web/src/lib/features/department/repository.server.ts",
+          "signature_hash": "15d87054cfd9f1de9651ddd552258e13d1932061137312de69c72b8dbf636910"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::department::repository.server.test::renamedepartment_250::nameconflict": {
+          "file": "apps/web/src/lib/features/department/repository.server.test.ts",
+          "body_hash": "60f93b814b8c490878d6fd11d47e3acdd0b8becdba3bb60d7948a75fb8f09244"
+        }
+      }
+    },
+    "operation.project::create": {
+      "signatures": {
+        "apps::web::src::lib::features::project::repository.server::createProject": {
+          "file": "apps/web/src/lib/features/project/repository.server.ts",
+          "signature_hash": "b476b04c3eb2e5df6e5436db4cda302aa6a48969ab3b6e20632802c4da74e77f"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::project::repository.server.test::createproject::stores_id_name_color_only_when_description_tags_links_empty": {
+          "file": "apps/web/src/lib/features/project/repository.server.test.ts",
+          "body_hash": "d976a6cd40af3be4969c33aad1dbff2c4a264639c7907ce7ebb75cda913ff659"
+        }
+      }
+    },
+    "operation.project::delete_cascade": {
+      "signatures": {
+        "apps::web::src::lib::features::project::repository.server::deleteProject": {
+          "file": "apps/web/src/lib/features/project/repository.server.ts",
+          "signature_hash": "ab98649fd64c6fd08950a6bf1bbdd5c67d2ad9a2a1b524c2a0342478bc47fc51"
+        },
+        "apps::web::src::lib::features::project::repository.server::deleteProjects": {
+          "file": "apps/web/src/lib/features/project/repository.server.ts",
+          "signature_hash": "214f16dd539a249bcad0e17c312b200e46264ba177628c5241aee3c1986ab72a"
+        }
+      }
+    },
+    "operation.project::filter_by_period": {
+      "signatures": {
+        "apps::web::src::lib::features::project::period::periodRange": {
+          "file": "apps/web/src/lib/features/project/period.ts",
+          "signature_hash": "c5474395363a0d3f4670a74f4292d2674b47da523a05e8e7bcf967e62a0ba939"
+        },
+        "apps::web::src::lib::features::project::period::projectIdsInPeriod": {
+          "file": "apps/web/src/lib/features/project/period.ts",
+          "signature_hash": "b98da80057d8ae0db2453b2dc8203d277b5e720d3c1b4c57223db636cc2b05de"
+        }
+      }
+    },
+    "operation.project::query_by_department": {
+      "signatures": {
+        "apps::web::src::lib::features::project::repository.server::queryProjectSkByDepartment": {
+          "file": "apps/web/src/lib/features/project/repository.server.ts",
+          "signature_hash": "af92e5f5546d6e139c1d87aa9cc630765d9a062e2ac73fe2987c5c352966e060"
+        }
+      }
+    },
+    "operation.project::render_description": {
+      "signatures": {
+        "apps::web::src::lib::features::project::markdown::SANITIZE_CONFIG": {
+          "file": "apps/web/src/lib/features/project/markdown.ts",
+          "signature_hash": "8e7d279af17689087f4ae5e819cf70bab35869075087e65bae7c165eadb7ffe0"
+        },
+        "apps::web::src::lib::features::project::markdown::renderMarkdown": {
+          "file": "apps/web/src/lib/features/project/markdown.ts",
+          "signature_hash": "c1a6f47be1643d4116dea24c609fa2155c3e301b5c43f8fb28a755531af3ce04"
+        }
+      }
+    },
+    "operation.project::update": {
+      "signatures": {
+        "apps::web::src::lib::features::project::repository.server::updateProject": {
+          "file": "apps/web/src/lib/features/project/repository.server.ts",
+          "signature_hash": "117891753fbb20904919af6aca616e4ae919debf4096e9cb350fd0e43693cda6"
+        }
+      }
+    },
+    "operation.resource::create": {
+      "signatures": {
+        "apps::web::src::lib::features::resource::repository.server::ResourceEmailConflictError": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "204a8b686f1030b7f7b18795ca2329ec8ace53e3aef16f4c184eeecf96518b88"
+        },
+        "apps::web::src::lib::features::resource::repository.server::assertEmailUnused": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "58b9db1d118825f979036ca6bb6e644c7cb2bad75e31d2fa1fa1bd72bfc7c6b8"
+        },
+        "apps::web::src::lib::features::resource::repository.server::createResource": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "bb4543a7cfe624ec7b4de9d6811cdd5d227d9f3b7903bc123f7116fb4d6db12c"
+        }
+      }
+    },
+    "operation.resource::delete_cascade": {
+      "signatures": {
+        "apps::web::src::lib::features::resource::repository.server::deleteResource": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "29bd120cc90132b93fcf5ade8de7d8dbf9f6ddd09b956e62e15e6684e2221a82"
+        },
+        "apps::web::src::lib::features::resource::repository.server::deleteResources": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "bac1cd7ef70fb1526bc1f34d950a0b606ceaa4773624ea61fbb50e3c3c4c7451"
+        }
+      }
+    },
+    "operation.resource::move_to_department": {
+      "signatures": {
+        "apps::web::src::lib::features::resource::repository.server::BulkTargetMissingError": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "e9bb2676f461721c84bfcd1f8ae6e2816917020f14da5390dcc2b2eee73ba7e4"
+        },
+        "apps::web::src::lib::features::resource::repository.server::moveResourcesToDepartment": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "aede63acdcb76ee7aa7f62f1603e19ce866442280131e05c875896d268804c61"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::resource::repository.server.test::moveresourcestodepartment::100_throw_transactwriteitems": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "ad440bcf6811f10567c19049dc2baa14bf61b5828158633e49844fa0d83cc501"
+        },
+        "apps::web::src::lib::features::resource::repository.server.test::moveresourcestodepartment::bulktargetmissingerror": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "9134c55d3e2227fef01abb06941d41f30a947193672f538be00ee821aeacc2f1"
+        }
+      }
+    },
+    "operation.resource::query_by_department": {
+      "signatures": {
+        "apps::web::src::lib::features::resource::repository.server::TRANSACT_MAX_ITEMS": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "dcbdb79cfbcd8a4a1bd79fa8dadc236f73dbbf7c5d5b50da88b4e5f7cdc08626"
+        },
+        "apps::web::src::lib::features::resource::repository.server::queryResourceSkByDepartment": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "f2e982e089be83cf051482ab014a8daadf6f269bb99e95550df3694cf0dd9ea6"
+        }
+      }
+    },
+    "operation.resource::update": {
+      "signatures": {
+        "apps::web::src::lib::features::resource::repository.server::updateResource": {
+          "file": "apps/web/src/lib/features/resource/repository.server.ts",
+          "signature_hash": "7a77c041dcfa983db2b47e5d1724c24d8c59a23709a0b92eca23f3b8bc073bd7"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::resource::repository.server.test::updateresource_239_departmentid_set_remove::departmentid_set_name_email_remove_departmentid": {
+          "file": "apps/web/src/lib/features/resource/repository.server.test.ts",
+          "body_hash": "374e8491a74c943f4b58f7aa55a4674eb1be9611a42b2afd51f27b52ac89c8fe"
+        }
+      }
+    },
+    "operation.ses_bounce::record_suppression": {
+      "signatures": {
+        "apps::ses-bounce::src::handler::handler": {
+          "file": "apps/ses-bounce/src/handler.ts",
+          "signature_hash": "65b8d3bb85845979325a026603b81d513aa757a45d0fc3293312bc0533aa4452"
+        },
+        "apps::ses-bounce::src::handler::putSuppression": {
+          "file": "apps/ses-bounce/src/handler.ts",
+          "signature_hash": "bece359bce45b51df8ca4ecc477a7e0bc5a7274112a725833ce3b7d0ada6405e"
+        },
+        "apps::ses-bounce::src::handler::selectSuppressionsFromNotification": {
+          "file": "apps/ses-bounce/src/handler.ts",
+          "signature_hash": "9dc05b90926efa268b9f2d6e56fb4119de92b3d98ffd2ed29834ec26642c5e5c"
+        }
+      },
+      "verifier_symbols": {
+        "apps::ses-bounce::src::handler.test::handler_lambda_entry::soft_bounce_putsuppression": {
+          "file": "apps/ses-bounce/src/handler.test.ts",
+          "body_hash": "916885754fa474d75bb9c1668213624977961eb4dd1824d642e12aeebe4b0893"
+        },
+        "apps::ses-bounce::src::handler.test::selectsuppressionsfromnotification_134::complaint_1_reason_complaint_feedback_type": {
+          "file": "apps/ses-bounce/src/handler.test.ts",
+          "body_hash": "d93e2f51766dc72dea79b4e00052d80e876b4ab85202136607eeb25d56c93294"
+        },
+        "apps::ses-bounce::src::handler.test::selectsuppressionsfromnotification_134::hard_bounce_1_permanent": {
+          "file": "apps/ses-bounce/src/handler.test.ts",
+          "body_hash": "d76f52c565872a14b910c9eba7c4c2edf24e0e88a01f67cae029c53530ba8943"
+        },
+        "apps::ses-bounce::src::handler.test::selectsuppressionsfromnotification_134::soft_bounce_transient_0_ses_retry": {
+          "file": "apps/ses-bounce/src/handler.test.ts",
+          "body_hash": "60339013ae79572e6280dc1304b3ede6bd2e37d7b2807ac6727cd0b1bb7cf618"
+        }
+      }
+    },
+    "operation.shared_db::build_client_config": {
+      "signatures": {
+        "apps::web::src::lib::shared::db::client-config.server::buildDynamoConfig": {
+          "file": "apps/web/src/lib/shared/db/client-config.server.ts",
+          "signature_hash": "d315a1538e0230ec2d72da6ae47df4ae6cd5ad86cd29e0305b24b45a09605b9c"
+        },
+        "apps::web::src::lib::shared::db::client-config.server::dynamoClientConfig": {
+          "file": "apps/web/src/lib/shared/db/client-config.server.ts",
+          "signature_hash": "acf2140e91cb953cd4b2939d2421e57b05ff144cd517c316ac5251b2b24ef51a"
+        },
+        "apps::web::src::lib::shared::db::env-guard::assertSafeDbEnv": {
+          "file": "apps/web/src/lib/shared/db/env-guard.ts",
+          "signature_hash": "6be10c942cab2827ee77aeb1d64709fe1c511dfee4b8f4c1cc41d32bdc408c84"
+        },
+        "apps::web::src::lib::shared::db::env-guard::detectLambda": {
+          "file": "apps/web/src/lib/shared/db/env-guard.ts",
+          "signature_hash": "67cdea2839b3f676a665cb61fc8c15ea3df2d4463b02d62546d7e9c8fb114dc5"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::shared::db::client-config.server.test::builddynamoconfig_235::endpoint_lambda_sdk_iam_role_runtime_region": {
+          "file": "apps/web/src/lib/shared/db/client-config.server.test.ts",
+          "body_hash": "26a53a84492af3394076f33aebdfd2a7bae62f0b56aa5fd97b81316c3c0c22ae"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::detectlambda_143::returns_false_if_any_single_marker_is_missing_paranoid_and": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "f3c1cf516e27696eb199f1487a31d97319f973cd82d2d9fbe3bbef02ef548cbb"
+        },
+        "apps::web::src::lib::shared::db::env-guard.test::detectlambda_web_functions::returns_true_when_all_3_web_function_markers_are_set": {
+          "file": "apps/web/src/lib/shared/db/env-guard.test.ts",
+          "body_hash": "c43b103816e693dc1a061d47b26ab6c1ef7c1e7331cb32cbc3a92ca579ce14f7"
+        }
+      }
+    },
+    "operation.team::add_membership": {
+      "signatures": {
+        "apps::web::src::lib::features::team::repository.server::addMembership": {
+          "file": "apps/web/src/lib/features/team/repository.server.ts",
+          "signature_hash": "c187622460a901dfabcb3f5c3d9a55d0c6def3200acbd3bf8035a74b315b1803"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::team::integration.test::team_membership_addmembership_writes_both_team_centric_and_gsi1_user_centric_facets": {
+          "file": "apps/web/src/lib/features/team/integration.test.ts",
+          "body_hash": "7962b5b2179ed835cd58cabd5fc6156e378fc0ea4b73a4441ea9d60155b9ad18"
+        }
+      }
+    },
+    "operation.team::get_or_create_default": {
+      "signatures": {
+        "apps::web::src::lib::features::team::repository.server::DEFAULT_TEAM_ID": {
+          "file": "apps/web/src/lib/features/team/repository.server.ts",
+          "signature_hash": "c933e6b0d15f557f7af7d34b795c70603dfe2dd65f4ffde857563e8cc81c61f9"
+        },
+        "apps::web::src::lib::features::team::repository.server::getOrCreateDefaultTeam": {
+          "file": "apps/web/src/lib/features/team/repository.server.ts",
+          "signature_hash": "48e731f3794052fbe84e8ddb7d2384297d01ab4ca1666f9d82e5d3e08c46f390"
+        },
+        "apps::web::src::lib::features::team::repository.server::getTeam": {
+          "file": "apps/web/src/lib/features/team/repository.server.ts",
+          "signature_hash": "d109e7d91088794153e604d26b364185e3901a6257b1b257a721cc948aa8cf78"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::team::integration.test::getorcreatedefaultteam_is_idempotent": {
+          "file": "apps/web/src/lib/features/team/integration.test.ts",
+          "body_hash": "8b2b4a28d18ae562e8aa443d22b2d01fbf924a9c4f04894e733fb1f2008c704a"
+        }
+      }
+    },
+    "operation.team::query_all": {
+      "signatures": {
+        "apps::web::src::lib::features::team::query-all.server::queryAllByTeam": {
+          "file": "apps/web/src/lib/features/team/query-all.server.ts",
+          "signature_hash": "f5ce5ba0030757f04e4e2323a72d28ee26708e59edd18773738af12535d839c0"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::ignores_items_with_unknown_sk_prefix": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "82a5a7edf32df96b521059cdfb51374af9e5131a1fd5bb6882742fabe6d41f99"
+        },
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::paginates_via_lastevaluatedkey_until_exhausted": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "ac9c49a81f56dba64c83e7359cc6bd47760a9dc37309c2b6e601e20935c0fc36"
+        },
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::partitions_returned_items_by_sk_prefix_into_resources_projects_assignments_departments": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "ea9787941b0f8fa7c5fc3d93e174900ea5ba47c38bbd1d25992745804cdd3bbf"
+        },
+        "apps::web::src::lib::features::team::query-all.server.test::queryallbyteam::skips_empty_list_attributes_from_result_defense_write_side_uses_remove": {
+          "file": "apps/web/src/lib/features/team/query-all.server.test.ts",
+          "body_hash": "6d50a2d8bf5479d94f05bb32397ddef974cf5be8bef95063a1003ad1da15facf"
+        }
+      }
+    },
+    "operation.team::user_team_ids": {
+      "signatures": {
+        "apps::web::src::lib::features::team::repository.server::getUserTeamIds": {
+          "file": "apps/web/src/lib/features/team/repository.server.ts",
+          "signature_hash": "dc30784e901df6c181bbf6d3ee353b97546b702a2e9119c3138d139213fac526"
+        }
+      }
+    },
+    "operation.web_function_runtime::start_server": {
+      "signatures": {
+        "apps::web::src::lambda::listen-address::parseListenAddress": {
+          "file": "apps/web/src/lambda/listen-address.ts",
+          "signature_hash": "01c9152c9c4eb3ae5d725595383cd5b80ceb889e34cc68a2d6fdd15627e40335"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::lambda::listen-address.test::parselistenaddress::splits_at_the_last_colon_so_an_ipv6_host_keeps_its_colons": {
+          "file": "apps/web/src/lambda/listen-address.test.ts",
+          "body_hash": "11afeda56094109a0076cd6a2299c54fbac3d7881a8819509a61c8f8a98cd985"
+        },
+        "apps::web::src::lambda::listen-address.test::parselistenaddress::throws_when_the_value_is_missing": {
+          "file": "apps/web/src/lambda/listen-address.test.ts",
+          "body_hash": "4b958843771789d8e170f250b4e9bb1a3a59f68931524477be270bfbc475d764"
+        }
+      }
+    },
+    "operation.web_routes::layout_load": {
+      "verifier_symbols": {
+        "apps::web::src::routes::layout.server.test::layout_server_ts_load_pr_n4_refs_187::attaches_descriptionhtml_sanitized_markdown_html_to_each_project_when_authenticated": {
+          "file": "apps/web/src/routes/layout.server.test.ts",
+          "body_hash": "b97b0c33d98ac86aea5c6c5cc0e58fef96778f4a62bfc0dbcd65dae92302b6c9"
+        },
+        "apps::web::src::routes::layout.server.test::layout_server_ts_load_pr_n4_refs_187::throws_redirect_for_unauthenticated_user_on_non_sign_in_path": {
+          "file": "apps/web/src/routes/layout.server.test.ts",
+          "body_hash": "c6574e92429e61f5186906b5ff54eec5d5ba21df016ebbdafb650b4a30adf995"
+        }
+      }
+    },
+    "operation.web_routes::patch_assignment": {
+      "signatures": {
+        "apps::web::src::routes::api::assignments::[id]::+server::PATCH": {
+          "file": "apps/web/src/routes/api/assignments/[id]/+server.ts",
+          "signature_hash": "743d673a636375ee6e9b68be4816758ee53921004a42d9324ea824649b6a0c23"
+        }
+      },
+      "verifier_symbols": {
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::calls_updateassignment_teamid_payload_incl_expectedversion_and_returns_new_version_adr_0012": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "86062d447a60449fae95d17a8d8a8c2e92598d6113b51187c54b747ac5978cea"
+        },
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::returns_400_with_formatted_zod_errors_when_startdate_enddateexclusive_179": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "2ef2f4db3849809a7c4b945b82a5c79498a3868cae9e8b17f9f4936ccdbe99a2"
+        },
+        "apps::web::src::routes::api::assignments::[id]::server.test::patch_api_assignments_id::returns_409_latest_on_version_conflict_adr_0012": {
+          "file": "apps/web/src/routes/api/assignments/[id]/server.test.ts",
+          "body_hash": "b884a4083f130f578b00c80d9ad8161869d3122ea2ad44bb86fa7ce87c4045df"
+        }
+      }
+    }
+  }
+}

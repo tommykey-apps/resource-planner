@@ -21,8 +21,7 @@ include:
 # tbls の DynamoDB driver は DescribeTable の AttributeDefinitions しかカラム化しない。
 # このテーブルは pk/sk の 2 属性しか宣言されていないため、自動生成されるカラム表は 2 行だけ。
 # 実アイテムの属性 (id, name, color, resourceId, projectId, startDate, endDate) は出力されない。
-# よって意味のある補足は以下の comments と、docs/db/entities.md / access-patterns.md
-# (手書き) に書く。
+# よって意味のある補足は以下の comments と、.ael/data/data.k (AEL の仕様) に書く。
 comments:
   - table: resource-planner
     tableComment: |
@@ -33,7 +32,7 @@ comments:
         - SESSION#{token}  - Auth.js Session (TTL: expires)
         - VERIFICATION#{token} - Auth.js Magic Link verification token (TTL: expires)
       Initial deployment uses default team "team_default"; multi-team support is wired but unused.
-      See ../entities.md and ../access-patterns.md, ADR 0008 / 0009 for history.
+      Item attributes and access patterns are specified in .ael/data/data.k (AEL); ADR 0008 / 0009 for history.
     columnComments:
       pk: |
         Partition key. Format varies by entity:

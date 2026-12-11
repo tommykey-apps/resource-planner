@@ -1,5 +1,5 @@
 title: resource-planner Docs
-description: 設計ドキュメント (Architecture + ADR + Use Cases + DB Schema)
+description: 設計ドキュメント (AEL の設計 + Architecture + Use Cases + DB Schema)
 theme: jekyll-theme-cayman
 markdown: kramdown
 

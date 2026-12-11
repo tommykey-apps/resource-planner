@@ -9,7 +9,7 @@ pk varies by entity scope:
   - SESSION#{token}  - Auth.js Session (TTL: expires)  
   - VERIFICATION#{token} - Auth.js Magic Link verification token (TTL: expires)  
 Initial deployment uses default team "team_default"; multi-team support is wired but unused.  
-See ../entities.md and ../access-patterns.md, ADR 0008 / 0009 for history.  
+Item attributes and access patterns are specified in .ael/data/data.k (AEL); ADR 0008 / 0009 for history.  
 
 
 ## Attributes
