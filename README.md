@@ -16,7 +16,8 @@
 | Adapter | `@sveltejs/adapter-node` | 5 |
 | Auth | Auth.js + Email Magic Link | `@auth/sveltekit` 1.11+ |
 | DB | DynamoDB (Single Table Design) | — |
-| Hosting | Lambda Web Functions + CloudFront ([ADR 0014](docs/adr/0014-lambda-web-functions.md)) | — |
+| Hosting | Lambda Web Functions + CloudFront (ADR 0014) | — |
+| 設計の仕様 | [AEL](https://ael.sh/) (`.ael/`、 CI で `ael check --strict`) | 0.1.0 |
 | Type Checking | TypeScript / svelte-check | 6 / 4 |
 | Linter | ESLint + Prettier | 10 / 3 |
 | Dev Env | flox | 1.11 |
@@ -94,7 +95,7 @@ pnpm test
 > `.env.local` に書くだけでは AWS SDK の `process.env` に届かず本番に繋がる場合がある (app 側で明示注入するよう是正済だが、 dev では env で渡すのが確実)。
 
 CI では `.github/workflows/ci.yaml` の `test` job が `services.dynamodb` で起動して unit + integration を一括実行する。
-詳細方針は [ADR 0007](docs/adr/0007-tdd-with-vitest-and-playwright.md) 参照。
+詳細方針は [ADR 0007](https://tommykey-apps.github.io/resource-planner/design/decisions.html#decision-adr_0007_tdd_with_vitest_and_playwright) 参照 (`.ael/decisions/decisions.k`)。
 
 ## UI 構成
 
@@ -123,37 +124,36 @@ ui-components 側の挙動と props 一覧は [tommykey-apps/ui-components READM
 
 ## 設計ドキュメントの読み方
 
-本リポジトリは **型駆動 docs 戦略** を採用している ([ADR 0001](docs/adr/0001-typescript-types-as-api-spec.md))。
-OpenAPI は使わず、TypeScript 型 + Zod schema を API 仕様の正本とし、自然言語ドキュメントは
-役割を分けて 4 箇所に集約する。
+要件・境界・データモデル・不変条件・設計判断は [`.ael/`](.ael/) に [AEL](https://ael.sh/) の仕様として書いている
+(ADR 0017。 旧 `docs/adr/`、 `docs/db/entities.md`、 `docs/db/access-patterns.md`、 `CONTEXT.md` はここに移した)。
+仕様はコードのシンボルとテストに束縛してあり、 CI の `ael` job (`ael check --strict`) が次を落とす:
 
-**📖 公開 docs**: <https://tommykey-apps.github.io/resource-planner/>
+- コンポーネントの境界違反 (例: `lib/shared` から `lib/features` を import する)
+- 束縛したシンボルやテストのシグネチャの変更 (`.ael/ael.lock` との差分。 仕様を見直してから `ael lock` する)
+- どのコンポーネントにも属さないファイル、 参照の切れた仕様
+
+API 仕様の正本は引き続き TypeScript 型 + Zod schema (ADR 0001)。 OpenAPI は使わない。
+
+**📖 公開 docs**: <https://tommykey-apps.github.io/resource-planner/> (`.ael/` から `bin/ael-pages.mjs` で生成)
 
 | 何が知りたい | どこを見る | Pages |
 |---|---|---|
-| **構造** (どのコンポーネントがどう繋がっているか) | [`docs/architecture.drawio`](docs/architecture.drawio) ([SVG](docs/architecture.svg)) — 構成図 | [/architecture.svg](https://tommykey-apps.github.io/resource-planner/architecture.svg) |
-| **なぜ** その判断をしたか | [`docs/adr/`](docs/adr/) — Architecture Decision Records (Michael Nygard 形式) | [/adr/](https://tommykey-apps.github.io/resource-planner/adr/) |
-| **どう動く** か (画面 → action → DB の流れ) | [`docs/use-cases.md`](docs/use-cases.md) — Mermaid sequence diagrams | [/use-cases.html](https://tommykey-apps.github.io/resource-planner/use-cases.html) |
-| **データモデル** (PK / SK / 属性 / クエリパターン) | [`docs/db/`](docs/db/) — tbls 自動生成 + 手書き entities/access-patterns | [/db/](https://tommykey-apps.github.io/resource-planner/db/) |
+| **構造** (どのコンポーネントがどう繋がっているか) | `.ael/system.k` / [`docs/architecture.drawio`](docs/architecture.drawio) ([SVG](docs/architecture.svg)) — AWS の構成図 | [/design/](https://tommykey-apps.github.io/resource-planner/design/) |
+| **なぜ** その判断をしたか | [`.ael/decisions/decisions.k`](.ael/decisions/decisions.k) — 旧 ADR 0001〜0016 と 0017 | [/design/decisions.html](https://tommykey-apps.github.io/resource-planner/design/decisions.html) |
+| **守るべき規則** (要件・制約・不変条件) | `.ael/system.k` と各業務の `.ael/*/*.k` | [/design/rules.html](https://tommykey-apps.github.io/resource-planner/design/rules.html) |
+| **どう動く** か (画面 → action → DB の流れ) | `.ael/*/*.k` の Operation / [`docs/use-cases.md`](docs/use-cases.md) — Mermaid sequence diagrams | [/design/behavior.html](https://tommykey-apps.github.io/resource-planner/design/behavior.html) / [/use-cases.html](https://tommykey-apps.github.io/resource-planner/use-cases.html) |
+| **データモデル** (PK / SK / 属性 / クエリパターン) | [`.ael/data/data.k`](.ael/data/data.k) / [`docs/db/`](docs/db/) — tbls 自動生成 | [/design/data.html](https://tommykey-apps.github.io/resource-planner/design/data.html) / [/db/](https://tommykey-apps.github.io/resource-planner/db/) |
 | **API 仕様** (関数の入出力) | TypeScript 型 (`packages/db/src/entities.ts`, Zod schema) | (コード直読) |
 
-### Architecture Decision Records
+手元で読むときは `npm i -g @0xff-ai/ael@0.1.0` で CLI を入れる:
 
-| # | タイトル | Status |
-|---|---|---|
-| [0001](docs/adr/0001-typescript-types-as-api-spec.md) | TypeScript 型を API 仕様の正本とする | Accepted |
-| [0002](docs/adr/0002-id-generation-with-ulid.md) | ID 生成戦略を ULID に統一する | Accepted |
-| [0003](docs/adr/0003-end-date-inclusive-storage.md) | endDate は inclusive で保存する | Superseded by 0004 |
-| [0004](docs/adr/0004-end-date-exclusive-with-form-transform.md) | endDate は exclusive 半開区間 + Zod transform | Accepted |
-| [0005](docs/adr/0005-assignment-drag-resize-transport.md) | Assignment ドラッグ / リサイズは `+server.ts` API + Optimistic UI | Accepted |
-| [0006](docs/adr/0006-cascade-delete-strategy.md) | Resource / Project の削除は cascade (TransactWriteItems) | Accepted |
-| [0007](docs/adr/0007-tdd-with-vitest-and-playwright.md) | TDD で開発する: Vitest + Playwright | Accepted |
-| [0008](docs/adr/0008-auth-migration-clerk-to-authjs.md) | 認証を Clerk → Auth.js + Email Magic Link に移行する | Accepted |
-| [0009](docs/adr/0009-org-to-team-redesign.md) | マルチテナント単位を Clerk Org → 自前 Team モデルに再設計する | Accepted |
-| [0010](docs/adr/0010-project-metadata.md) | Project に詳細情報 (description / tags / links) を同 item の attribute として追加する | Accepted |
-| [0011](docs/adr/0011-defer-better-auth-migration.md) | Better Auth への移行は当面据え置く (DynamoDB primary 不適合) | Accepted |
-| [0012](docs/adr/0012-assignment-stable-key-and-optimistic-locking.md) | Assignment の SK を安定キー化し version 楽観ロックで同時編集を扱う | Accepted |
-| [0013](docs/adr/0013-department-grouping-tree.md) | Department を Team 内のグルーピング用ツリー (adjacency list) として追加する | Accepted |
+```bash
+ael map                  # コンポーネント・制約・不変条件の一覧
+ael contract <file>      # そのファイルを編集するときに守る規則と、 確かめるテスト
+ael inspect <id>         # entity の詳細 (例: ael inspect decision.adr_0012_assignment_stable_key_and_optimistic_locking)
+ael check                # 仕様とコードのずれを確かめる (CI と同じ)
+node bin/ael-pages.mjs   # Pages の設計ページを docs/design/ に生成する
+```
 
 ### Use Cases
 
@@ -167,7 +167,7 @@ OpenAPI は使わず、TypeScript 型 + Zod schema を API 仕様の正本とし
 | [UC-06](docs/use-cases.md#uc-06-人--案件を削除する-cascade) | 人 / 案件を削除する (cascade) | PR-H |
 
 新機能を追加するときは [`.github/ISSUE_TEMPLATE/feature.yml`](.github/ISSUE_TEMPLATE/feature.yml) を使う。
-ADR / use-case / 型定義の追加が AC に含まれる。
+`.ael/` の更新 (設計判断は `ael.Decision`) / use-case / 型定義の追加が AC に含まれる。
 
 ## 本番投入手順 (Auth.js infra、PR-A4)
 

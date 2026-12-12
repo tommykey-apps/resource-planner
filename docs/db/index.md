@@ -4,9 +4,11 @@
 
 | File | Owner | When updated |
 |---|---|---|
-| [`entities.md`](entities.md) | manual | 新エンティティ追加 / 属性変更時 |
-| [`access-patterns.md`](access-patterns.md) | manual | 新クエリパターン追加時 |
 | [`schema/`](schema/) | tbls (auto) | `make db-docs` で再生成 |
+
+キーの形、 項目の種類と属性、 アクセスの仕方 (旧 `entities.md` / `access-patterns.md`) は
+`.ael/data/data.k` と各業務の `.ael/*/*.k` に AEL の仕様として書いている (ADR 0017)。
+Pages では [データ](../design/data.md) と [振る舞い](../design/behavior.md) に生成される。
 
 ## ドキュメント生成
 
@@ -25,16 +27,16 @@ make db-docs-diff   # 現状の docs と live スキーマの差分表示
 - `infra/dynamodb.tf` の変更 (テーブル名 / KeySchema / GSI 追加)
 - `.tbls.yml` の comment 更新
 
-実 entity の属性変更 (将来 app 側で DB アクセスコードを追加した場合) は手書きの
-`entities.md` / `access-patterns.md` を同じ PR で更新すること。app 側の DB アクセス実装が
-入ったら、本ファイルの「更新ポリシー」と watch paths (`db-docs.yaml` の `paths`) も
-追記する。
+項目の属性やアクセスの仕方を変えたら、 同じ PR で `.ael/` の State / Operation を更新する。
+repository のシンボルや束縛したテストのシグネチャが変わると `ael check` が落ちるので、
+仕様を見直してから `ael lock` する。
 
 ## CI による drift 検出の限界
 
-`.github/workflows/db-docs.yaml` は `tbls diff` でスキーマ drift を検出するが、
-**手書きドキュメント (`entities.md` / `access-patterns.md`) の更新漏れは検出できない**。
-CI が緑でも手書きドキュメントが古い可能性があるため、code review で確認する。
+`.github/workflows/db-docs.yaml` は `tbls diff` でテーブル定義の drift を検出する。
+項目の属性やアクセスの仕方は tbls には出ないので、 `.ael/` の仕様と `ael check` (CI の `ael` job) で守る。
+`ael check` が見るのはシンボルとテストのシグネチャと import で、 文章の正しさまでは保証しないため、
+仕様の文面は code review で確認する。
 
 CI が捕捉できる範囲:
 - PK / SK の型変更
@@ -47,4 +49,4 @@ tbls の DynamoDB driver は `DescribeTable` API しか呼ばないため、
 `AttributeDefinitions` で宣言された属性 (このテーブルでは `pk` / `sk` のみ) しか
 カラム化されない。実アイテムの属性 (`id`, `name`, `color`, `resourceId`, `projectId`,
 `startDate`, `endDateExclusive` など) は `schema/` に出力されない。
-これらは [`entities.md`](entities.md) を参照。
+これらは [データ](../design/data.md) (`.ael/data/data.k`) を参照。

@@ -14,7 +14,7 @@ import type {
  * Team 内の全アプリデータ (Resource / Project / Assignment / Department) を 1 query で取得する。
  *
  * Single Table Design のため `Query(pk = TEAM#X)` だけで全 entity が混在で返る。
- * SK プレフィックスで振り分けて返す (access-patterns.md UC #1)。 Department ツリーも
+ * SK プレフィックスで振り分けて返す (.ael/team/team.k の team::query_all)。 Department ツリーも
  * このフラットな item 群から client/server が in-memory で木を組む (ADR 0013)。
  *
  * Team META / MEMBER#... は本関数の戻り値には含めない (App data only)。

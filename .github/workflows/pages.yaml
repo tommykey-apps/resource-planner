@@ -1,25 +1,28 @@
 name: Deploy Docs to GitHub Pages
 
-# docs/ 全体 (architecture + ADR + use-cases + DB schema) を Jekyll で HTML 化して
-# GitHub Pages に公開する。
+# docs/ 全体 (architecture + use-cases + DB schema) と、 .ael/ の AEL 仕様から生成する設計のページを
+# Jekyll で HTML 化して GitHub Pages に公開する。
 #
 # 公開 URL: https://tommykey-apps.github.io/resource-planner/
 #
 # 主な構成 (docs/_config.yml の baseurl: /resource-planner):
 #   - /                — docs/index.md (root landing)
-#   - /adr/            — docs/adr/index.md (ADR 一覧)
-#   - /adr/0001-*.html — 各 ADR
+#   - /design/         — .ael/ から bin/ael-pages.mjs が生成する設計のページ (ADR 0017)
+#                        index (コンポーネント図 + system map) / decisions (旧 ADR) / rules / data / behavior
 #   - /use-cases.html  — docs/use-cases.md
 #   - /db/             — docs/db/index.md (DB schema)
 #   - /architecture.svg — drawio から書き出した構成図
 #
-# Mermaid sequence diagram は docs/_includes/head-custom.html の script で描画。
+# Mermaid (use-cases の sequence diagram と、 ael inspect --mermaid のコンポーネント図) は
+# docs/_includes/head-custom.html の script で描画。
 
 on:
   push:
     branches: [main]
     paths:
       - "docs/**"
+      - ".ael/**"
+      - "bin/ael-pages.mjs"
       - ".github/workflows/pages.yaml"
   workflow_dispatch:
 
@@ -42,6 +45,16 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # .ael/ の仕様から docs/design/*.md を作る (Jekyll のビルド前に置く)
+      - name: Generate design pages from .ael/
+        run: |
+          npm install --global @0xff-ai/ael@0.1.0
+          node bin/ael-pages.mjs
 
       - uses: actions/jekyll-build-pages@v1
         with:

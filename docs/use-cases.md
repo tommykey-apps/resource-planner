@@ -26,7 +26,7 @@ SvelteKit form actions / `+page.server.ts` load の動的振る舞い (画面 �
 | UC-06 | [人 / 案件を削除する (cascade)](#uc-06-人--案件を削除する-cascade) | 実装済 (PR-H) |
 | UC-07 | [部署 (Department) でリソースをグルーピングする](#uc-07-部署-department-でリソースをグルーピングする) | 実装済 (#238–#247, #250) |
 
-> CRUD 実装の進捗に応じて UC を追記する運用 ([#31](https://github.com/tommykey-apps/resource-planner/issues/31), [`docs/adr/0001-typescript-types-as-api-spec.md`](adr/0001-typescript-types-as-api-spec.md) 参照)。
+> CRUD 実装の進捗に応じて UC を追記する運用 ([#31](https://github.com/tommykey-apps/resource-planner/issues/31), [ADR 0001](design/decisions.md#decision-adr_0001_typescript_types_as_api_spec) 参照)。
 
 ---
 
@@ -133,7 +133,7 @@ sequenceDiagram
 
 案件には受注した部署を 1 つ持たせられる。 一覧は部署 (子孫を含む) と期間 (今日 / 今月 / 今年 / すべて) で絞れ、
 初期値はログインユーザーの部署 × 今月。 期間は、 選んだ期間に重なる割り当てを持つ案件を出す
-([ADR 0016](adr/0016-project-department-and-period-filter.md))。
+([ADR 0016](design/decisions.md#decision-adr_0016_project_department_and_period_filter))。
 
 ### アクター / 前提条件
 
@@ -202,7 +202,7 @@ UC-01 と同形 (UpdateItem / DeleteItem)。差分は更新対象が `name` + `c
 ### 概要
 
 人 (Resource) を案件 (Project) に **期間 `[startDate, endDateExclusive)` の半開区間** でアサインする。
-タイムラインに帯として表示される。フォーム UX は inclusive (「終了日 5/31」と入力)、内部は exclusive ([ADR 0004](adr/0004-end-date-exclusive-with-form-transform.md))。
+タイムラインに帯として表示される。フォーム UX は inclusive (「終了日 5/31」と入力)、内部は exclusive ([ADR 0004](design/decisions.md#decision-adr_0004_end_date_exclusive_with_form_transform))。
 
 ### アクター / 前提条件
 
@@ -520,7 +520,7 @@ Project 削除も同形 (FilterExpression が `projectId == id` に変わるだ�
 
 ### 概要
 
-Team 内のリソースを **部署ツリー** (本部 / 部 / 課 …) でグルーピングし、timeline / assignments 画面を部署で絞り込む。部署は adjacency list (`parentId`) のネスト構造で、作成・改名・付け替え (move)・削除 (繰り上げ) ができる。Department は隔離境界ではなく **表示用グルーピング** ([ADR 0013](adr/0013-department-grouping-tree.md))。
+Team 内のリソースを **部署ツリー** (本部 / 部 / 課 …) でグルーピングし、timeline / assignments 画面を部署で絞り込む。部署は adjacency list (`parentId`) のネスト構造で、作成・改名・付け替え (move)・削除 (繰り上げ) ができる。Department は隔離境界ではなく **表示用グルーピング** ([ADR 0013](design/decisions.md#decision-adr_0013_department_grouping_tree))。
 
 ### アクター / 前提条件
 
@@ -567,7 +567,7 @@ sequenceDiagram
 ### 設計判断 (ADR 0013)
 
 - **adjacency list (`parentId`)**: materialized path / GSI は導入せず、`queryAllByTeam` が返すフラットな `DEPT#` item 群から in-memory でツリーを組む (組織は小規模前提)
-- **削除は cascade ではなく reparent (繰り上げ)**: 削除ノードの子 Department と所属 Resource の親を削除ノードの親へ付け替える ([ADR 0006](adr/0006-cascade-delete-strategy.md) の Resource/Project cascade とは逆の方針)。Assignment は Department を参照しないため無関係
+- **削除は cascade ではなく reparent (繰り上げ)**: 削除ノードの子 Department と所属 Resource の親を削除ノードの親へ付け替える ([ADR 0006](design/decisions.md#decision-adr_0006_cascade_delete_strategy) の Resource/Project cascade とは逆の方針)。Assignment は Department を参照しないため無関係
 - **兄弟名一意 / 循環防止**: `createDepartment` は親存在 + 兄弟名一意、`renameDepartment` は兄弟名一意 (自分自身は除外、#250)、`moveDepartment` は加えて循環 (自分や子孫を親にする) を検証。`DepartmentTreeError` を fail(400) に map (#240)
 - **隔離境界ではない**: マルチテナント分離は `pk = TEAM#{teamId}` が担う。Department はあくまで Team 内の表示用グルーピング
 

@@ -2,7 +2,7 @@ name: DB Schema Docs Drift
 
 # tbls diff で docs/db/schema/ と live DynamoDB Local の差分を検出する。
 # 守備範囲: PK / SK の型変更 / テーブル追加削除 / .tbls.yml の comment 変更が
-# 反映されてないケース。手書きの entities.md / access-patterns.md は対象外。
+# 反映されてないケース。項目の属性とアクセスの仕方は .ael/ にあり、 ci.yaml の ael job が守る。
 
 on:
   pull_request:

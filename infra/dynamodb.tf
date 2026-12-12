@@ -17,7 +17,7 @@ resource "aws_dynamodb_table" "main" {
 
   # GSI1: Auth.js DynamoDB adapter (User by email、User by account) と
   # 自前 multi-team 逆引き (USER#{userId} → 所属 team 一覧) を兼用する。
-  # 詳細は docs/db/access-patterns.md / issue #81。
+  # 詳細は .ael/data/data.k の state.db_package::gsi1 / issue #81。
   attribute {
     name = "GSI1PK"
     type = "S"

@@ -55,5 +55,5 @@ allowed-tools: Bash(pnpm *) Bash(git *) Read Edit Write Grep Glob
 
 ## 参考
 
-- ADR 0007: `docs/adr/0007-tdd-with-vitest-and-playwright.md`
+- ADR 0007: `.ael/decisions/decisions.k` の `decision.adr_0007_tdd_with_vitest_and_playwright` (`ael inspect decision.adr_0007_tdd_with_vitest_and_playwright`)
 - CLAUDE.md: `### Simplicity First` `### Goal-Driven Execution`

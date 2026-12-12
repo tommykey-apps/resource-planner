@@ -1,4 +1,4 @@
-.PHONY: help dev build db db-docs db-docs-diff clean
+.PHONY: help dev build db db-docs db-docs-diff design-docs clean
 
 -include .env
 export
@@ -55,6 +55,11 @@ db-docs-diff: db $(TBLS) ## Show diff between docs/db/schema/ and live DynamoDB 
 		AWS_ACCESS_KEY_ID=local \
 		AWS_SECRET_ACCESS_KEY=local \
 		$(TBLS) diff
+
+# ── Design Docs (AEL) ──
+
+design-docs: ## Generate design pages (docs/design/) from .ael/ (needs: npm i -g @0xff-ai/ael@0.1.0)
+	node bin/ael-pages.mjs
 
 # ── Cleanup ──
 

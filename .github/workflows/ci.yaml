@@ -56,6 +56,40 @@ jobs:
         run: pnpm smoke:web-function
         working-directory: apps/web
 
+  # 設計の仕様 (.ael/) とコードのずれを落とす (ADR 0017)。 手順は `ael doc workflow` の「The CI gate」。
+  # --strict は警告も失敗にする: 境界違反 (forbids)、 束縛したシンボルやテストのシグネチャの変更
+  # (.ael/ael.lock との差分)、 どのコンポーネントにも属さないファイル、 検証のない security / safety の不変条件。
+  # --yes は .ael/ の変更を受け入れてから、 コードをその仕様で検査する。 仕様の変更を認めるかは PR のレビューで決める。
+  ael:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install AEL
+        run: npm install --global @0xff-ai/ael@0.1.0
+
+      # merge base が取れなければ失敗させる (HEAD に戻すと PR を自分自身と比べてしまう)。
+      # merge queue (merge_group) には GITHUB_BASE_REF がないので、 キューの base の commit を使う。
+      - name: Resolve base
+        env:
+          BASE: ${{ github.event_name == 'merge_group' && github.event.merge_group.base_sha || format('origin/{0}', github.base_ref) }}
+        run: echo "AEL_BASE=$(git merge-base "$BASE" HEAD)" >> "$GITHUB_ENV"
+
+      - name: Check spec and code
+        run: ael check --yes --strict --base "$AEL_BASE"
+
+      # レビュー用に、 この PR が設計の何を変えるかを job summary に出す。
+      - name: Summarize spec changes
+        run: ael diff --base "$AEL_BASE" HEAD >> "$GITHUB_STEP_SUMMARY"
+
   test:
     runs-on: ubuntu-latest
     services:

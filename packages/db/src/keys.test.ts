@@ -80,7 +80,7 @@ describe('repository/keys (#81 single table design)', () => {
 	});
 
 	describe('SK_PREFIX 定数の不変性', () => {
-		it('entities.md と一致する prefix 値', () => {
+		it('.ael/data/data.k の interface.single_table_keys と一致する prefix 値', () => {
 			// この値が変わると既存 DDB データ全件 migration が必要。 contract として固定。
 			expect(SK_PREFIX).toEqual({
 				resource: 'RES#',

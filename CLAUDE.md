@@ -23,10 +23,12 @@ resource-planner/
 ├── tests/
 │   └── e2e/                  # Playwright (specs/ と fixtures/)
 ├── infra/                    # Terraform
+├── .ael/                     # 設計の仕様 (AEL)。 要件・境界・データモデル・不変条件・設計判断 (旧 ADR)
 ├── docs/
 │   ├── architecture.drawio   # 構成図 (architecture.svg に書き出す)
-│   └── db/                   # DB ドキュメント (tbls + 手書き)
-├── bin/                      # ローカルツール (tbls など)
+│   ├── use-cases.md          # ユースケース (Mermaid)
+│   └── db/                   # DB ドキュメント (tbls の生成物)
+├── bin/                      # ローカルツール (tbls、 Pages の設計ページを作る ael-pages.mjs)
 ├── .github/workflows/        # CI/CD
 ├── package.json              # pnpm workspace のルート (pnpm の版を固定)
 ├── pnpm-workspace.yaml       # workspace の範囲と依存の設定
@@ -98,44 +100,50 @@ terraform apply
 ## アーキテクチャ
 
 - **フロントエンド**: SvelteKit (SSR/Server Actions)
-- **ホスティング**: Lambda Web Function (nodejs24.x) + CloudFront (OAC)。詳細: [`docs/adr/0014-lambda-web-functions.md`](docs/adr/0014-lambda-web-functions.md)
+- **ホスティング**: Lambda Web Function (nodejs24.x) + CloudFront (OAC)。詳細: ADR 0014 (`ael inspect decision.adr_0014_lambda_web_functions`)
 - **認証**: Auth.js (`@auth/sveltekit`) + Email Magic Link、`callbacks.signIn` で許可ドメイン制限
-  - 詳細: [`docs/adr/0008-auth-migration-clerk-to-authjs.md`](docs/adr/0008-auth-migration-clerk-to-authjs.md)
+  - 詳細: ADR 0008 (`ael inspect decision.adr_0008_auth_migration_clerk_to_authjs`)
   - 将来 Microsoft Entra ID 追加: [#68 runbook](https://github.com/tommykey-apps/resource-planner/issues/68)
 - **DB**: DynamoDB (Single Table Design)
 
-## DynamoDB スキーマ
+## 設計の仕様 (AEL)
 
-Single Table Design (詳細: `docs/db/entities.md`、`docs/db/access-patterns.md`、ADR 0009):
+要件・コンポーネントの境界・DynamoDB のキーと項目・不変条件・設計判断 (旧 `docs/adr/` の ADR) は
+`.ael/` に [AEL](https://ael.sh/) で書いている (ADR 0017)。 Markdown の設計文書は増やさない。
+CLI は `npm i -g @0xff-ai/ael@0.1.0`。 使い方の詳細は `ael` skill (`.claude/skills/ael/SKILL.md`) と `ael doc`。
 
-### App entities (Team scope、`pk = TEAM#{teamId}`、初期は `team_default` のみ)
+```bash
+ael map                  # 全体像 (コンポーネント、 禁止した依存、 制約、 不変条件)
+ael contract <file>      # 編集前に: そのファイルで守る規則と、 確かめるテスト
+ael inspect <id>         # entity の詳細 (例: ael inspect invariant.tenant_partition_from_session)
+ael check                # 編集後に: 仕様とコードのずれ (CI は ael check --yes --strict --base <merge-base>)
+ael lock                 # 束縛したシンボルやテストのシグネチャを変えたあと、 仕様を見直してから記録し直す
+```
 
-| Entity | SK パターン | Attributes |
-|--------|------------|------------|
-| Resource | `RES#{id}` | id, name, email (必須・チーム内で一意、 ADR 0015), departmentId |
-| Project | `PRJ#{id}` | id, name, color, departmentId (任意、 受注した部署、 ADR 0016) |
-| Assignment | `ASN#{id}` | id, resourceId, projectId, startDate, endDateExclusive, version (ADR 0012: 安定キー + 楽観ロック) |
-| Team meta | `META` | id, name, createdAt |
-| Team membership | `MEMBER#{userId}` | teamId, userId, role, joinedAt |
+- `.ael/` の構成: `system.k` (要件・制約・横断の不変条件・コンポーネント)、 `data/` (キーと項目)、
+  業務ごとの `assignment/` `project/` `resource/` `department/` `team/` `auth/`、 `platform/` (routes・Lambda・SES・移行)、
+  `decisions/` (設計判断・トレードオフ・仮定)
+- 設計判断を足すときは `decisions/decisions.k` に `ael.Decision("adr_NNNN_<slug>")` を番号を続けて足す。
+  コードのコメントの「ADR 0012」は `decision.adr_0012_*` を指す
+- `lib/shared` から `lib/features` への import は `ael check` が落とす (`$lib/features/...` の別名は
+  外部コンポーネント `features_lib_alias` として禁止している。 AEL は tsconfig の paths を解決しないため)
+- `.svelte` は AEL が解析しない。 Svelte の部品はファイルの所有だけを束縛している
+- `verified_by` に束縛したテストの名前や中身を変えると `ael check` が落ちる。 仕様を見直してから `ael lock` する
 
-### Auth.js entities (`@auth/dynamodb-adapter` 管理)
+### DynamoDB のキー (要約、 詳細は `.ael/data/data.k`)
 
 | Entity | PK | SK |
 |--------|----|----|
-| User | `USER#{userId}` | `META` |
-| Account | `USER#{userId}` | `ACCOUNT#{provider}#{providerAccountId}` |
-| Session | `SESSION#{token}` | `META` (TTL: `expires`) |
-| VerificationToken | `VERIFICATION#{token}` | `META` (TTL: `expires`) |
+| Resource / Project / Assignment / Department | `TEAM#{teamId}` | `RES#{id}` / `PRJ#{id}` / `ASN#{id}` / `DEPT#{id}` |
+| Team meta / membership | `TEAM#{teamId}` | `META` / `MEMBER#{userId}` |
+| Auth.js (User / Account / Session / VerificationToken) | `USER#{userId}` / `SESSION#{token}` / `VERIFICATION#{token}` | `META` / `ACCOUNT#{provider}#{providerAccountId}` |
+| 送信停止リスト | `SUPPRESS#{小文字の email}` | `META` |
 
-### GSI1 (3 用途を兼用)
-
-- `GSI1PK = USER#email#{email}` — Auth.js: User by email
-- `GSI1PK = ACCOUNT#{provider}` / `GSI1SK = ACCOUNT#{providerAccountId}` — Auth.js: User by account
-- `GSI1PK = USER#{userId}` / `GSI1SK = TEAM#{teamId}` — App: user の所属 team 一覧
+GSI1 は 3 用途を兼用: Auth.js の User by email / User by account と、 ユーザーの所属 Team 一覧 (`USER#{userId}` → `TEAM#{teamId}`)。
 
 ## デプロイフロー
 
-1. PR → CI (web build, terraform plan)
+1. PR → CI (web build, terraform plan, `ael check --strict`)
 2. main merge → CD
    - infra 変更時: terraform apply
    - web: build → 配布物作成 (`pnpm package:web-function`) → `aws lambda-web deploy` → 署名付き疎通確認 → CloudFront 無効化

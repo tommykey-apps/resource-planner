@@ -1,5 +1,5 @@
 /**
- * DynamoDB Single Table Design のキー組立 (entities.md / access-patterns.md 参照)。
+ * DynamoDB Single Table Design のキー組立 (.ael/data/data.k の interface.single_table_keys 参照)。
  *
  * **Team scope (アプリデータ)**:
  * - pk: `TEAM#{teamId}` (#81 で ORG → TEAM 改名)
@@ -16,7 +16,7 @@
  * - GSI1PK = `ACCOUNT#{provider}` GSI1SK = `ACCOUNT#{providerAccountId}` (Auth.js getUserByAccount)
  *
  * **必ず server side で組み立てる**。HTTP body の teamId / userId を信用しない (クロステナント混入防止、
- * docs/db/access-patterns.md A1 参照)。
+ * .ael/system.k の invariant.tenant_partition_from_session 参照)。
  */
 
 export const SK_PREFIX = {
