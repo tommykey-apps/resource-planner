@@ -363,9 +363,9 @@
 				</form>
 			</BulkActionBar>
 			<ScrollShadow labelledby="{tableId}-caption">
-				<table class="w-full border-collapse text-sm">
+				<table class="dads-table__table" data-width="full">
 					<caption id="{tableId}-caption" class="sr-only">{m.nav_resourcesLink()}</caption>
-					<thead class="border-b-2 border-foreground">
+					<thead>
 						<tr>
 							<SelectAllHeader state={selection.state} onToggle={selection.toggleAll} />
 							<SortHeader
@@ -393,7 +393,7 @@
 								onSort={() => sortBy('assignments')}
 								align="right"
 							/>
-							<th scope="col" class="px-3 py-2 text-right font-bold">{m.common_actions()}</th>
+							<th scope="col" class="dads-table__col-header text-right">{m.common_actions()}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -409,17 +409,13 @@
 									labelledby={rowHeaderId}
 									onToggle={() => selection.toggle(r.id)}
 								/>
-								<th
-									id={rowHeaderId}
-									scope="row"
-									class="px-3 py-2 text-left font-normal whitespace-nowrap"
-								>
+								<th id={rowHeaderId} scope="row" class="text-left font-normal whitespace-nowrap">
 									{r.name}
 								</th>
-								<td class="px-3 py-2 whitespace-nowrap">{r.email}</td>
-								<td class="px-3 py-2 whitespace-nowrap">{departmentLabel(r)}</td>
-								<td class="px-3 py-2 text-right tabular-nums">{count}</td>
-								<td class="px-3 py-2">
+								<td class="whitespace-nowrap">{r.email}</td>
+								<td class="whitespace-nowrap">{departmentLabel(r)}</td>
+								<td class="text-right tabular-nums">{count}</td>
+								<td>
 									<div class="flex justify-end gap-1">
 										<!-- Carbon: 一括操作中は行ごとの操作を無効にする -->
 										<Button

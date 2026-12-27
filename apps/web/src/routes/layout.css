@@ -1,52 +1,43 @@
 @import 'tailwindcss';
+@import 'lav-css/tokens.css' layer(base);
+@import 'lav-css/motion.css' layer(components);
+@import 'lav-css/components/table.css' layer(components);
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
 @import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn-svelte (lyra/neutral) OKLCH 色変数 — light */
+/* mode-watcher の .dark に合わせて lav の light-dark() を切り替える。 */
 :root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	color-scheme: light;
+	--background: var(--lav-color-bg);
+	--foreground: var(--lav-color-text);
+	--card: var(--lav-color-surface);
+	--card-foreground: var(--lav-color-text);
+	--popover: var(--lav-color-surface);
+	--popover-foreground: var(--lav-color-text);
+	--primary: var(--lav-color-primary);
+	--primary-foreground: var(--lav-color-on-primary);
+	--secondary: var(--lav-color-soft);
+	--secondary-foreground: var(--lav-color-text);
+	--muted: var(--lav-color-soft);
+	--muted-foreground: var(--lav-color-text-muted);
+	--accent: var(--lav-color-soft);
+	--accent-foreground: var(--lav-color-text);
+	--destructive: var(--lav-color-error);
+	--border: var(--lav-color-border);
+	--input: var(--lav-color-border-control);
+	--ring: var(--lav-color-focus);
 	--radius: 0.625rem;
 }
+:root.dark {
+	color-scheme: dark;
+}
 
-.dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.985 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
+/* 数値列はソートボタンも右に寄せる。 */
+.dads-table__sort-header.text-right .dads-table__sort-inner {
+	justify-content: flex-end;
 }
 
 /* Tailwind v4 token として登録 (Tailwind utility 用) */

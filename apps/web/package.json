@@ -69,6 +69,8 @@
 		"clsx": "^2.1.1",
 		"date-fns": "^4.1.0",
 		"isomorphic-dompurify": "^2.36.0",
+		"lav-css": "github:lav-dd/lav-css#472a8f4",
+		"lav-svelte": "github:lav-dd/lav-svelte#185a1a000b73ef6ee19f2555198f32fde9334a9a",
 		"marked": "^18.0.3",
 		"mode-watcher": "^1.1.0",
 		"nodemailer": "^7.0.13",

@@ -14,7 +14,7 @@
 	const descriptionId = $props.id();
 </script>
 
-<th scope="col" class="w-10 px-3 py-2 text-left">
+<th scope="col" class="dads-table__col-header w-10 text-left">
 	<input
 		type="checkbox"
 		class="h-4 w-4 cursor-pointer align-middle accent-foreground"
