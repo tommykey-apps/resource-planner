@@ -10,7 +10,7 @@
 	}: { checked: boolean; labelledby: string; onToggle: () => void } = $props();
 </script>
 
-<td class="w-10 px-3 py-2">
+<td class="w-10">
 	<input
 		type="checkbox"
 		class="h-4 w-4 cursor-pointer align-middle accent-foreground"

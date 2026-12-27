@@ -180,15 +180,15 @@
 			並びは flattenDepartmentTree の DFS 順 (親 → 子、 兄弟は名前順)。
 		-->
 		<ScrollShadow labelledby="{tableId}-caption">
-			<table class="w-full border-collapse text-sm">
+			<table class="dads-table__table" data-width="full">
 				<caption id="{tableId}-caption" class="sr-only">{m.nav_departmentsLink()}</caption>
-				<thead class="border-b-2 border-foreground">
+				<thead>
 					<tr>
-						<th scope="col" class="px-3 py-2 text-left font-bold">{m.departments_name()}</th>
-						<th scope="col" class="px-3 py-2 text-right font-bold">
+						<th scope="col" class="dads-table__col-header text-left">{m.departments_name()}</th>
+						<th scope="col" class="dads-table__col-header text-right">
 							{m.departments_memberCount()}
 						</th>
-						<th scope="col" class="px-3 py-2 text-right font-bold">{m.common_actions()}</th>
+						<th scope="col" class="dads-table__col-header text-right">{m.common_actions()}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -197,7 +197,7 @@
 						<tr class="border-b border-border align-top">
 							<th
 								scope="row"
-								class="py-2 pr-3 text-left font-normal whitespace-nowrap"
+								class="text-left font-normal whitespace-nowrap"
 								style="padding-left: calc(0.75rem + {depth * 1.5}rem)"
 							>
 								{#if ancestors.length > 0}
@@ -205,8 +205,8 @@
 								{/if}
 								<span>{dept.name}</span>
 							</th>
-							<td class="px-3 py-2 text-right tabular-nums">{memberCount.get(dept.id) ?? 0}</td>
-							<td class="px-3 py-2">
+							<td class="text-right tabular-nums">{memberCount.get(dept.id) ?? 0}</td>
+							<td>
 								<div class="flex justify-end gap-1">
 									<Button size="xs" variant="outline" onclick={() => startEdit(dept)}>
 										{m.common_edit()}
